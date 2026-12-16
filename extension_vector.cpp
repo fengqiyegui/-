@@ -34,7 +34,6 @@ int main() {
     records.push_back(
         StudySession(303, SeatType::Standard, Time(10, 0), "Chen Ming"));
 
-    // 先通过指针对前三条中的已完成记录结算。
     StudySession* p101 = findById(records.data(), 3, 101);
     if (p101 != nullptr) {
         p101->finish(Time(9, 5));
@@ -56,7 +55,6 @@ int main() {
     showRecords(records);
     showSummary(records);
 
-    // 新增完成后再查找并取得元素地址，随后通过该地址结算。
     const int n = static_cast<int>(records.size());
     StudySession* p404 = findById(records.data(), n, 404);
     if (p404 != nullptr) {

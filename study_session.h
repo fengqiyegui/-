@@ -20,7 +20,6 @@ public:
     int getHour() const { return hour_; }
     int getMinute() const { return minute_; }
 
-    // 距离当天 00:00 的分钟数，用于比较先后和计算时长。
     int minutesSinceMidnight() const { return hour_ * 60 + minute_; }
     int toMinutes() const { return minutesSinceMidnight(); }
 
@@ -40,11 +39,9 @@ private:
     int minute_;
 };
 
-// Standard：标准座，2 元 / 30 分钟；Quiet：安静座，3 元 / 30 分钟。
 enum class SeatType {
     Standard,
     Quiet,
-    // 兼容常见的大写拼写。
     STANDARD = Standard,
     QUIET = Quiet
 };
@@ -82,8 +79,6 @@ public:
     int durationMinutes() const { return durationMinutes_; }
     int feeYuan() const { return feeYuan_; }
 
-    // 第一次以晚于开始时间的结束时间结算，返回 true。
-    // 重复结算，或结束时间不晚于开始时间，返回 false 且不改变状态。
     bool finish(const Time& endTime) {
         if (finished_ ||
             endTime.minutesSinceMidnight() <= startTime_.minutesSinceMidnight()) {
@@ -117,7 +112,7 @@ public:
 
 private:
     int id_;
-    std::string name_;  // std::string 保存完整姓名，包括其中的空格
+    std::string name_;
     SeatType seatType_;
     Time startTime_;
     Time endTime_;
@@ -126,7 +121,6 @@ private:
     int feeYuan_;
 };
 
-// 遍历前 n 个元素，返回匹配元素的地址；未找到返回 nullptr。
 inline StudySession* findById(StudySession* a, int n, int id) {
     if (a == nullptr || n <= 0) {
         return nullptr;

@@ -80,7 +80,6 @@ void runDemo() {
 bool runRequiredTests() {
     TestChecker checker;
 
-    // 1. 默认 Time；Time(8,10)。
     checker.begin(1, "Time 默认构造与 Time(8,10)");
     {
         Time defaultTime;
@@ -99,7 +98,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 2. 新记录尚未结束。
     checker.begin(2, "新记录尚未结束");
     {
         StudySession session(101, SeatType::Standard, Time(8, 10), "张同学");
@@ -109,7 +107,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 3. 标准座 55 分钟；安静座 91 分钟。
     checker.begin(3, "标准座 55 分钟；安静座 91 分钟");
     {
         StudySession standard(101, SeatType::Standard, Time(8, 10), "张同学");
@@ -124,7 +121,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 4. 标准座 30 分钟；31 分钟。
     checker.begin(4, "标准座 30 分钟；31 分钟");
     {
         StudySession halfHour(1, SeatType::Standard, Time(8, 10), "A");
@@ -141,7 +137,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 5. 结束时间等于或早于开始；再给合法时间。
     checker.begin(5, "结束时间等于或早于开始；再给合法时间");
     {
         StudySession session(101, SeatType::Standard, Time(8, 10), "张同学");
@@ -157,7 +152,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 6. 再次结束已完成的记录。
     checker.begin(6, "再次结束已完成的记录");
     {
         StudySession session(101, SeatType::Standard, Time(8, 10), "张同学");
@@ -174,7 +168,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 7. 查找数组首、末、缺失编号。
     checker.begin(7, "查找数组首、末、缺失编号");
     {
         StudySession records[3] = {
@@ -191,7 +184,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 8. 通过 101 号记录的指针结算。
     checker.begin(8, "通过 101 号记录的指针结算");
     {
         StudySession records[3] = {
@@ -216,7 +208,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 9. 按第 2 页数据汇总；n 为 0。
     checker.begin(9, "按演示数据汇总；n 为 0");
     {
         StudySession records[3] = {
@@ -236,7 +227,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 10. backup 是独立副本，且不加入原数组汇总。
     checker.begin(10, "复制未结束的 101 为 backup");
     {
         StudySession records[1] = {
@@ -263,7 +253,6 @@ bool runRequiredTests() {
     }
     checker.end();
 
-    // 11. 姓名设为 Chen Ming，再读取和显示。
     checker.begin(11, "姓名设为 Chen Ming 并读取、显示");
     {
         StudySession session(303, SeatType::Standard, Time(10, 0), "待填写");
