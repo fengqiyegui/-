@@ -109,7 +109,7 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 extension_vector.cpp -o extension_ve
 
 ## GitHub
 
-仓库地址：https://github.com/____________/studyroom-ch6  
-本次提交：________________（提交后填写 commit 短哈希）
+仓库地址：https://github.com/fengqiyegui/-  
+本次提交：5b14a7f
 
 提交说明：完成第六章对象数组、指针查找、11 项必做测试与拓展 A。
